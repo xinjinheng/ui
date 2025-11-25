@@ -52,6 +52,7 @@ import {
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 import { toast } from "sonner"
 import { z } from "zod"
+import { safeAccessor } from "@/lib/error-protection"
 
 import { useIsMobile } from "@/registry/new-york-v4/hooks/use-mobile"
 import { Badge } from "@/registry/new-york-v4/ui/badge"
@@ -171,7 +172,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
   {
     accessorKey: "header",
     header: "Header",
-    cell: ({ row }) => {
+    cell: ({ row }) => ({
       return <TableCellViewer item={row.original} />
     },
     enableHiding: false,
@@ -182,7 +183,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="text-muted-foreground px-1.5">
-          {row.original.type}
+          {safeAccessor.safeGet(row.original, 'type', 'Unknown', 'DataTable type column')}
         </Badge>
       </div>
     ),
@@ -192,12 +193,12 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
     header: "Status",
     cell: ({ row }) => (
       <Badge variant="outline" className="text-muted-foreground px-1.5">
-        {row.original.status === "Done" ? (
+        {safeAccessor.safeGet(row.original, 'status', 'Unknown', 'DataTable status column') === "Done" ? (
           <IconCircleCheckFilled className="fill-green-500 dark:fill-green-400" />
         ) : (
           <IconLoader />
         )}
-        {row.original.status}
+        {safeAccessor.safeGet(row.original, 'status', 'Unknown', 'DataTable status column')}
       </Badge>
     ),
   },

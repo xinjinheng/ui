@@ -9,6 +9,9 @@ import { Analytics } from "@/components/analytics"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/registry/new-york-v4/ui/sonner"
+import { initializeErrorProtection } from "@/lib/error-protection"
+import ErrorCenter from "@/components/error-center"
+import PerformanceDashboard from "@/components/performance-dashboard"
 
 import "@/styles/globals.css"
 
@@ -63,6 +66,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // 初始化错误防护体系
+  initializeErrorProtection()
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -95,6 +101,8 @@ export default function RootLayout({
               <TailwindIndicator />
               <Toaster position="top-center" />
               <Analytics />
+              <ErrorCenter />
+              <PerformanceDashboard />
             </ActiveThemeProvider>
           </LayoutProvider>
         </ThemeProvider>
